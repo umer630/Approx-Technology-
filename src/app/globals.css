@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f1fbf2;
+  --color-brand-100: #ddf6e0;
+  --color-brand-200: #bbebc2;
+  --color-brand-300: #88d994;
+  --color-brand-400: #4fc35c;
+  --color-brand-500: #26a63b;
+  --color-brand-600: #188a2e;
+  --color-brand-700: #146d28;
+  --color-brand-800: #145625;
+  --color-brand-900: #114720;
+  --color-brand-950: #05280f;
+  --color-lime-accent: #6bd62a;
+
+  --color-ink-950: #08130d;
+  --color-ink-900: #0f1d16;
+  --color-ink-800: #1c2c23;
+  --color-ink-700: #324238;
+  --color-ink-600: #4a5a51;
+  --color-ink-500: #66756c;
+  --color-ink-400: #8d9a92;
+  --color-ink-300: #bcc6c0;
+  --color-ink-200: #dde4e0;
+  --color-ink-100: #eef2ef;
+  --color-ink-50: #f7f9f8;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(15 29 22 / 0.04), 0 8px 24px -8px rgb(15 29 22 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(15 29 22 / 0.04), 0 24px 48px -16px rgb(15 29 22 / 0.16);
+  --shadow-glow: 0 20px 60px -20px rgb(38 166 59 / 0.35);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: var(--color-ink-900);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-ink-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x { padding-inline: 2rem; }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-brand-200);
+    background: color-mix(in oklab, var(--color-brand-50) 80%, white);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-brand-700);
+  }
+
+  .heading-xl {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .heading-lg {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-brand-800) 0%, var(--color-brand-500) 55%, var(--color-lime-accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-500));
+    color: white;
+    box-shadow: 0 8px 24px -10px rgb(24 138 46 / 0.65);
+  }
+  .btn-primary:hover { box-shadow: 0 14px 30px -10px rgb(24 138 46 / 0.75); transform: translateY(-1px); }
+  .btn-secondary {
+    background: white;
+    color: var(--color-ink-900);
+    border: 1px solid var(--color-ink-200);
+  }
+  .btn-secondary:hover { border-color: var(--color-brand-300); color: var(--color-brand-700); }
+  .btn-ghost { color: var(--color-ink-700); }
+  .btn-ghost:hover { color: var(--color-brand-700); background: var(--color-brand-50); }
+
+  .card {
+    border-radius: 1.5rem;
+    border: 1px solid var(--color-ink-200);
+    background: white;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .glass {
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border: 1px solid rgb(255 255 255 / 0.7);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(15 29 22 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 29 22 / 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.85rem;
+    border: 1px solid var(--color-ink-200);
+    background: white;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--color-ink-900);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field::placeholder { color: var(--color-ink-400); }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brand-400);
+    box-shadow: 0 0 0 4px rgb(38 166 59 / 0.12);
+  }
+  .field[aria-invalid="true"] { border-color: #dc2626; }
+  .field-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-ink-700);
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
