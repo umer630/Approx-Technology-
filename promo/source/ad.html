@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Approx AI — promo</title>
+<style>
+@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Sora'; src: url(fonts/sora-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Sora'; src: url(fonts/sora-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Sora'; src: url(fonts/sora-latin-800-normal.woff2) format('woff2'); font-weight: 800; }
+:root { --g1: #22d37a; --g2: #10d9a0; --g3: #8ff15a; --ink: #04070a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--ink); overflow: hidden; }
+#stage { position: relative; overflow: hidden; background: var(--ink); font-family: 'Inter', sans-serif; color: #fff; }
+.h #stage { width: 1920px; height: 1080px; }
+.v #stage { width: 1080px; height: 1920px; }
+canvas#bg { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform, filter; }
+.layer { position: absolute; will-change: transform, opacity; }
+
+/* type */
+.eyebrow { font: 600 22px/1 'Inter'; letter-spacing: .32em; text-transform: uppercase; color: var(--g1); display: flex; align-items: center; gap: 14px; }
+.eyebrow::before { content: ''; width: 36px; height: 2px; background: linear-gradient(90deg, var(--g1), transparent); }
+.headline { font: 700 84px/1.02 'Sora'; letter-spacing: -.035em; }
+.headline .w { display: inline-block; will-change: transform, opacity, filter; }
+.grad { background: linear-gradient(100deg, #fff 0%, var(--g2) 40%, var(--g1) 65%, var(--g3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { font: 400 26px/1.45 'Inter'; color: rgba(235,245,240,.72); }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; font: 500 21px/1 'Inter'; color: #e9fff3;
+  background: rgba(34,211,122,.10); border: 1px solid rgba(34,211,122,.35); backdrop-filter: blur(8px); }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--g1); box-shadow: 0 0 12px var(--g1); }
+.v .headline { font-size: 92px; }
+.v .eyebrow { font-size: 24px; }
+.v .sub { font-size: 30px; }
+.v .card .lbl { height: 104px; padding: 20px 20px; font-size: 26px; } .v .card .lbl small { font-size: 14px; }
+.v .chip { font-size: 26px; padding: 14px 24px; }
+
+/* browser window */
+.win { border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 40px 120px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.10), 0 0 90px rgba(34,211,122,.18); }
+.win .bar { height: 44px; background: #f3f6f4; border-bottom: 1px solid #e3e9e5; display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+.win .bar b { width: 12px; height: 12px; border-radius: 50%; background: #d8e0db; }
+.win .bar .url { margin: 0 auto; padding: 6px 18px; border-radius: 8px; background: #fff; border: 1px solid #e3e9e5; color: #3d4b44; font: 500 15px/1 'Inter'; display: flex; gap: 8px; align-items: center; transform: translateX(-30px); }
+.win .bar .url::before { content: ''; width: 10px; height: 12px; border: 2px solid #0e9f55; border-radius: 3px; border-top-width: 5px; }
+.win .view { position: relative; overflow: hidden; background: #fff; }
+.win .view img { position: absolute; left: 0; top: 0; width: 100%; display: block; will-change: transform; transform-origin: 0 0; }
+
+/* phone */
+.phone { border-radius: 64px; padding: 16px; background: linear-gradient(145deg, #1d2a24, #070b09 60%, #18241e); box-shadow: 0 50px 140px rgba(0,0,0,.7), 0 0 0 2px rgba(255,255,255,.08), 0 0 120px rgba(34,211,122,.20); }
+.phone .screen { position: relative; border-radius: 50px; overflow: hidden; background: #fff; }
+.phone .screen img { position: absolute; left: 0; top: 0; width: 100%; display: block; will-change: transform, opacity; transform-origin: 0 0; }
+.phone .notch { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 130px; height: 34px; border-radius: 20px; background: #050807; z-index: 3; }
+
+/* card (tools grid) */
+.card { border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.10); position: absolute; will-change: transform, opacity; }
+.card img { width: 100%; display: block; }
+.card { background: #0b1712; }
+.card .im { overflow: hidden; background: #fff; }
+.card .lbl { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; padding: 20px 20px; background: linear-gradient(180deg, #0f2219, #07110c); border-top: 1px solid rgba(34,211,122,.35); color: #fff; font: 600 22px/1.1 'Sora'; letter-spacing: -.01em; }
+.card .lbl small { display: block; font: 500 14px/1.3 'Inter'; color: var(--g1); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+
+/* logo */
+.logo { border-radius: 22%; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 90px rgba(0,0,0,.6); }
+.logo img { width: 100%; display: block; }
+.wordmark { font: 800 120px/1 'Sora'; letter-spacing: -.045em; }
+.wordmark span { color: var(--g1); }
+.urlpill { display: inline-flex; align-items: center; gap: 16px; padding: 20px 34px; border-radius: 999px; font: 600 34px/1 'Inter'; letter-spacing: -.01em; color: #03140c;
+  background: linear-gradient(100deg, var(--g2), var(--g1) 50%, var(--g3)); box-shadow: 0 0 60px rgba(34,211,122,.45); }
+.urlpill svg { width: 30px; height: 30px; }
+.sweep { position: absolute; inset: -20%; background: linear-gradient(100deg, transparent 40%, rgba(160,255,200,.16) 50%, transparent 60%); mix-blend-mode: screen; pointer-events: none; }
+.flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(140,255,190,.55), rgba(34,211,122,.0) 60%); opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%); }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .05; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg"></canvas>
+  <div id="scenes"></div>
+  <div class="flash" id="flash"></div>
+  <div class="vignette"></div>
+</div>
+<script>
+// ---------------------------------------------------------------- setup
+const Q = new URLSearchParams(location.search);
+const FMT = Q.get('fmt') || 'h';            // h = 16:9, v = 9:16
+const CUT = Q.get('cut') || 'main';         // main | short | poster
+document.documentElement.className = FMT;
+const W = FMT === 'h' ? 1920 : 1080, H = FMT === 'h' ? 1080 : 1920;
+const V = FMT === 'v';
+const $ = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const ease = { out: (p) => 1 - Math.pow(1 - p, 3), inOut: (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, expo: (p) => p === 1 ? 1 : 1 - Math.pow(2, -10 * p), back: (p) => { const c = 1.4; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); } };
+const prog = (t, a, d, e = ease.out) => e(clamp((t - a) / d));
+
+// ---------------------------------------------------------------- timeline
+const PLANS = {
+  main:  [['intro', 6.0], ['chat', 7.5], ['code', 7.5], ['doc', 8.0], ['tools', 8.0], ['end', 8.0]],
+  short: [['intro', 2.4], ['chat', 2.6], ['code', 2.4], ['doc', 2.4], ['tools', 1.6], ['end', 3.6]],
+  poster: [['poster', 1]],
+};
+const XF = CUT === 'short' ? 0.35 : 0.6;   // cross-fade length
+let acc = 0;
+const plan = PLANS[CUT].map(([id, d]) => { const s = { id, start: acc, dur: d }; acc += d; return s; });
+const DURATION = acc;
+window.__duration = DURATION;
+window.__cuts = plan.map((s) => s.start);   // used by the soundtrack generator
+
+// ---------------------------------------------------------------- scenes
+const scenesEl = document.getElementById('scenes');
+const S = {};
+function words(text, cls = '') { return text.split(' ').map((w) => `<span class="w ${cls}">${w}</span>`).join(' '); }
+
+function browser(img, w, h, url = 'approx-ai.vercel.app') {
+  return $(`<div class="layer win" style="width:${w}px"><div class="bar"><b></b><b></b><b></b><div class="url">${url}</div></div><div class="view" style="height:${h - 44}px"><img src="assets/${img}"></div></div>`);
+}
+function phone(imgs, w) {
+  const sw = w - 32, sh = Math.round(sw * 2796 / 1290);
+  return $(`<div class="layer phone" style="width:${w}px"><div class="screen" style="height:${sh}px"><div class="notch"></div>${imgs.map((i) => `<img src="assets/${i}">`).join('')}</div></div>`);
+}
+
+// ---- intro
+S.intro = (() => {
+  const el = $(`<div class="scene"></div>`);
+  const logoSize = V ? 300 : 260;
+  const logo = $(`<div class="layer logo" style="width:${logoSize}px;left:${(W - logoSize) / 2}px;top:${V ? 620 : 250}px"><img src="assets/logo-icon.png"></div>`);
+  const ring = $(`<div class="layer" style="width:${logoSize * 2.4}px;height:${logoSize * 2.4}px;left:${(W - logoSize * 2.4) / 2}px;top:${(V ? 620 : 250) + logoSize / 2 - logoSize * 1.2}px;border-radius:50%;border:2px solid rgba(34,211,122,.45);box-shadow:0 0 60px rgba(34,211,122,.25) inset"></div>`);
+  const title = $(`<div class="layer headline" style="width:100%;text-align:center;top:${V ? 1040 : 600}px;font-size:${V ? 120 : 120}px">${words('Meet')} ${words('Approx AI', 'grad')}</div>`);
+  const by = $(`<div class="layer sub" style="width:100%;text-align:center;top:${V ? 1220 : 760}px;letter-spacing:.3em;text-transform:uppercase;font-size:${V ? 26 : 22}px;color:rgba(200,255,225,.7)">by Approx Technology</div>`);
+  el.append(ring, logo, title, by);
+  return { el, run(t, d) {
+    const p = prog(t, .2, 1.4, ease.expo);
+    logo.style.transform = `perspective(900px) rotateY(${lerp(-70, 0, p)}deg) scale(${lerp(.6, 1, p) + .015 * Math.sin(t * 2)})`;
+    logo.style.opacity = p; logo.style.filter = `blur(${(1 - p) * 14}px) drop-shadow(0 0 ${40 + 20 * Math.sin(t * 2)}px rgba(34,211,122,.45))`;
+    const r = prog(t, .5, 2.2);
+    ring.style.transform = `scale(${lerp(.3, 1.25, r)})`; ring.style.opacity = (1 - r) * .9;
+    [...title.querySelectorAll('.w')].forEach((w, i) => { const q = prog(t, 1.2 + i * .22, .9, ease.expo); w.style.opacity = q; w.style.transform = `translateY(${(1 - q) * 60}px)`; w.style.filter = `blur(${(1 - q) * 12}px)`; });
+    const b = prog(t, 2.0, 1); by.style.opacity = b; by.style.transform = `translateY(${(1 - b) * 20}px)`;
+    if (CUT === 'short') { // compressed timing
+      const k = 2.6; logo.style.transform = `scale(${lerp(.6, 1, prog(t * k, .2, 1.4, ease.expo))})`; logo.style.opacity = prog(t * k, .2, 1.4); logo.style.filter = 'none';
+      [...title.querySelectorAll('.w')].forEach((w, i) => { const q = prog(t * k, 1.2 + i * .22, .9, ease.expo); w.style.opacity = q; w.style.transform = `translateY(${(1 - q) * 60}px)`; w.style.filter = 'none'; });
+      by.style.opacity = prog(t * k, 2.0, 1);
+    }
+    el.style.transform = `scale(${1 + t * .008})`;
+  } };
+})();
+
+// ---- generic "feature" scene: text block + device(s)
+function feature({ eyebrow, line1, line2, chips, build }) {
+  const el = $(`<div class="scene"></div>`);
+  const tx = V
+    ? $(`<div class="layer" style="left:80px;right:80px;top:150px"></div>`)
+    : $(`<div class="layer" style="left:110px;width:640px;top:0;height:1080px;display:flex;flex-direction:column;justify-content:center"></div>`);
+  tx.append($(`<div class="eyebrow">${eyebrow}</div>`));
+  const hl = $(`<div class="headline" style="margin-top:28px;${(line1 + line2).length > 30 ? (V ? 'font-size:78px' : 'font-size:60px') : ''}">${words(line1)}<br>${words(line2, 'grad')}</div>`);
+  tx.append(hl);
+  const chipBox = $(`<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:${V ? 36 : 44}px"></div>`);
+  chips.forEach((c) => chipBox.append($(`<div class="chip"><i></i>${c}</div>`)));
+  tx.append(chipBox);
+  const dev = build(el);
+  el.append(tx);
+  return { el, run(t, d) {
+    const k = CUT === 'short' ? 2 : 1;
+    const ey = tx.firstChild; const e0 = prog(t * k, .15, .8); ey.style.opacity = e0; ey.style.transform = `translateX(${(1 - e0) * -30}px)`;
+    [...hl.querySelectorAll('.w')].forEach((w, i) => { const q = prog(t * k, .3 + i * .12, .9, ease.expo); w.style.opacity = q; w.style.transform = `translateY(${(1 - q) * 70}px) rotate(${(1 - q) * 4}deg)`; w.style.filter = `blur(${(1 - q) * 10}px)`; });
+    [...chipBox.children].forEach((c, i) => { const q = prog(t * k, 1.3 + i * .18, .7, ease.back); c.style.opacity = clamp(q); c.style.transform = `translateY(${(1 - q) * 24}px) scale(${lerp(.85, 1, clamp(q))})`; });
+    dev(t, d, k);
+  } };
+}
+
+// device entrance helper
+function enter(node, t, k, { delay = .1, from = 'right', depth = 1 } = {}) {
+  const p = prog(t * k, delay, 1.3, ease.expo);
+  const dx = from === 'right' ? 220 : from === 'left' ? -220 : 0, dy = from === 'up' ? 260 : 0;
+  return { p, base: `translate(${(1 - p) * dx * depth}px, ${(1 - p) * dy}px) perspective(2200px) rotateY(${(1 - p) * -18}deg) rotateX(${(1 - p) * 8}deg)` };
+}
+
+// ---- chat
+S.chat = feature({ eyebrow: 'Approx AI Chat', line1: 'Your AI Workspace.', line2: 'Everything in One Place.', chips: ['Chat', 'Files & voice', 'Projects'],
+  build(el) {
+    if (V) {
+      const ph = phone(['mob-chat.png', 'mob-drawer.png', 'mob-plus.png'], 560); ph.style.left = '260px'; ph.style.top = '640px'; el.append(ph);
+      const im = ph.querySelectorAll('img');
+      return (t, d, k) => { const e = enter(ph, t, k, { from: 'up' }); ph.style.opacity = e.p; ph.style.transform = `${e.base} translateY(${-t * 6}px)`;
+        const a = prog(t, d * .38, .35), b = prog(t, d * .68, .35); im[1].style.opacity = a * (1 - b); im[2].style.opacity = b; im[1].style.transform = `translateX(${(1 - a) * -60}px)`; im[2].style.transform = `translateY(${(1 - b) * 120}px)`; };
+    }
+    const w1 = browser('desk-chat.png', 1080, 652); w1.style.left = '760px'; w1.style.top = '214px'; el.append(w1);
+    const v1 = w1.querySelector('.view'); const plusImg = $(`<img src="assets/desk-plus.png">`); v1.append(plusImg);
+    const im = v1.querySelectorAll('img');
+    return (t, d, k) => { const e = enter(w1, t, k); w1.style.opacity = e.p; w1.style.transform = `${e.base} scale(${1 + t * .006})`;
+      const b = prog(t, d * .55, .6); im[1].style.opacity = b;
+      const z = prog(t, d * .3, d * .7, ease.inOut); for (const i of im) i.style.transform = `scale(${lerp(1, 1.12, z)}) translate(${lerp(0, -40, z)}px, ${lerp(0, -20, z)}px)`; };
+  } });
+
+// ---- code
+S.code = feature({ eyebrow: 'Approx Code', line1: 'Build. Code.', line2: 'Create.', chips: ['Code projects', 'Starter templates', 'You approve every edit'],
+  build(el) {
+    if (V) {
+      const ph = phone(['mob-code.png', 'mob-codefile.png'], 560); ph.style.left = '260px'; ph.style.top = '600px'; el.append(ph);
+      const im = ph.querySelectorAll('img');
+      return (t, d, k) => { const e = enter(ph, t, k, { from: 'up' }); ph.style.opacity = e.p; ph.style.transform = e.base;
+        const a = prog(t, d * .4, .6); im[1].style.opacity = a; const s = prog(t, d * .5, d * .5, ease.inOut); im[1].style.transform = `translateY(${-s * 260}px)`; };
+    }
+    const back = browser('desk-code.png', 900, 540); back.style.left = '820px'; back.style.top = '120px'; el.append(back);
+    const front = browser('desk-codefile.png', 940, 600); front.style.left = '900px'; front.style.top = '390px'; el.append(front);
+    const fv = front.querySelector('.view'); const ce = $(`<img src="assets/desk-codeedit.png">`); fv.append(ce);
+    return (t, d, k) => { const e1 = enter(back, t, k, { delay: .05 }); back.style.opacity = e1.p * .9; back.style.transform = `${e1.base} scale(.96) translateY(${-t * 4}px)`; back.style.filter = `brightness(${lerp(1, .55, prog(t, .9, 1))})`;
+      const e2 = enter(front, t, k, { delay: .35 }); front.style.opacity = e2.p; front.style.transform = `${e2.base} translateY(${t * 3}px)`;
+      const c = prog(t, d * .32, .6); ce.style.opacity = c;
+      const s = prog(t, d * .4, d * .55, ease.inOut); ce.style.transform = `scale(${lerp(1.0, 1.6, s)}) translate(${lerp(0, -310, s)}px, ${lerp(0, -180, s)}px)`; };
+  } });
+
+// ---- doc
+S.doc = feature({ eyebrow: 'Approx Doc · Research', line1: 'Think Smarter.', line2: 'Work Faster.', chips: ['Docs & sheets', 'Folders & sharing', 'Research with sources'],
+  build(el) {
+    if (V) {
+      const p1 = phone(['mob-docs.png'], 470); p1.style.left = '70px'; p1.style.top = '800px';
+      const p2 = phone(['mob-doc.png', 'mob-research.png'], 560); p2.style.left = '450px'; p2.style.top = '740px'; el.append(p1, p2);
+      const im = p2.querySelectorAll('img');
+      return (t, d, k) => { const a = enter(p1, t, k, { from: 'left' }); p1.style.opacity = a.p; p1.style.transform = `${a.base} rotate(-4deg) translateY(${-t * 5}px)`; p1.style.filter = 'brightness(.8)';
+        const b = enter(p2, t, k, { delay: .3 }); p2.style.opacity = b.p; p2.style.transform = `${b.base} rotate(3deg) translateY(${t * 4}px)`;
+        im[1].style.opacity = prog(t, d * .6, .6); };
+    }
+    const w1 = browser('desk-docs.png', 860, 520); w1.style.left = '780px'; w1.style.top = '110px';
+    const w2 = browser('desk-doc.png', 900, 560); w2.style.left = '960px'; w2.style.top = '420px';
+    el.append(w1, w2);
+    const v2 = w2.querySelector('.view'); const rimg = $(`<img src="assets/desk-research.png">`); v2.append(rimg);
+    const im = v2.querySelectorAll('img');
+    return (t, d, k) => { const a = enter(w1, t, k); w1.style.opacity = a.p; w1.style.transform = `${a.base} translateY(${-t * 5}px)`; w1.style.filter = `brightness(${lerp(1, .55, prog(t, 1.0, 1))})`;
+      const b = enter(w2, t, k, { delay: .35 }); w2.style.opacity = b.p; w2.style.transform = `${b.base} translateY(${t * 3}px)`;
+      const z = prog(t, .8, d * .5, ease.inOut); im[0].style.transform = `scale(${lerp(1, 1.3, z)}) translate(${lerp(0, -330, z)}px, ${lerp(0, -40, z)}px)`;
+      const r = prog(t, d * .62, .6); im[1].style.opacity = r; im[1].style.transform = `scale(1.25) translate(-300px, -50px)`; };
+  } });
+
+// ---- tools (grid of real screens)
+S.tools = (() => {
+  const el = $(`<div class="scene"></div>`);
+  const items = [['mob-artifacts.png', 'Artifacts', 'Versioned outputs'], ['mob-work.png', 'Approx Work', 'Sessions & projects'], ['mob-education.png', 'Education', 'Study sessions'],
+    ['mob-agents.png', 'Agents', 'Assistants for one job'], ['mob-plus.png', 'Tools', 'Add to any session'], ['mob-connectors.png', 'Connectors', 'Connector discovery']];
+  const tx = $(`<div class="layer" style="left:0;right:0;top:${V ? 170 : 70}px;text-align:center"></div>`);
+  const hl = $(`<div class="headline" style="font-size:${V ? 92 : 78}px">${words('One Platform.')}${V ? '<br>' : ' '}${words('Endless Possibilities.', 'grad')}</div>`);
+  tx.append(hl); el.append(tx);
+  const cols = V ? 3 : 6, cw = V ? 300 : 272, gap = V ? 30 : 30, ch = Math.round(cw * (V ? 1.75 : 1.85));
+  const x0 = (W - (cols * cw + (cols - 1) * gap)) / 2, y0 = V ? 620 : 290;
+  const cards = items.map(([img, name, sub], i) => {
+    const c = $(`<div class="card" style="width:${cw}px;height:${ch}px"><div class="im" style="height:${ch - (V ? 104 : 96)}px"><img src="assets/${img}"></div><div class="lbl"><small>${sub}</small>${name}</div></div>`);
+    const col = i % cols, row = Math.floor(i / cols);
+    c.style.left = `${x0 + col * (cw + gap)}px`; c.style.top = `${y0 + row * (ch + gap)}px`; el.append(c); return c;
+  });
+  return { el, run(t, d) {
+    const k = CUT === 'short' ? 2.2 : 1;
+    [...hl.querySelectorAll('.w')].forEach((w, i) => { const q = prog(t * k, .1 + i * .1, .9, ease.expo); w.style.opacity = q; w.style.transform = `translateY(${(1 - q) * 60}px)`; w.style.filter = `blur(${(1 - q) * 10}px)`; });
+    cards.forEach((c, i) => { const q = prog(t * k, .35 + i * .14, 1.1, ease.expo); const fl = Math.sin(t * 1.3 + i) * 6;
+      c.style.opacity = q; c.style.transform = `perspective(1600px) translateY(${(1 - q) * 180 + fl}px) rotateX(${(1 - q) * 35}deg) scale(${lerp(.85, 1, q)})`; });
+    el.style.transform = `scale(${1 + t * .006})`;
+  } };
+})();
+
+// ---- end card
+function endCard(isPoster = false) {
+  const el = $(`<div class="scene"></div>`);
+  const ls = V ? 280 : 200;
+  const top = V ? 520 : 150;
+  const logo = $(`<div class="layer logo" style="width:${ls}px;left:${(W - ls) / 2}px;top:${top}px"><img src="assets/logo-icon.png"></div>`);
+  const wm = $(`<div class="layer wordmark" style="width:100%;text-align:center;top:${top + ls + (V ? 70 : 50)}px;font-size:${V ? 140 : 120}px">Approx <span>AI</span></div>`);
+  const tag = $(`<div class="layer headline" style="width:100%;text-align:center;top:${top + ls + (V ? 250 : 200)}px;font-size:${V ? 64 : 56}px;font-weight:600">The Future of Work, <span class="grad">In-House.</span></div>`);
+  const url = $(`<div class="layer" style="width:100%;text-align:center;top:${top + ls + (V ? 420 : 320)}px"><div class="urlpill"><svg viewBox="0 0 24 24" fill="none" stroke="#03140c" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>https://approx-ai.vercel.app</div></div>`);
+  const by = $(`<div class="layer sub" style="width:100%;text-align:center;top:${V ? 1700 : 960}px;letter-spacing:.3em;text-transform:uppercase;font-size:${V ? 24 : 20}px;color:rgba(200,255,225,.6)">by Approx Technology</div>`);
+  const sweep = $(`<div class="sweep"></div>`);
+  el.append(logo, wm, tag, url, by, sweep);
+  return { el, run(t, d) {
+    if (isPoster) t = 10;
+    const k = CUT === 'short' ? 1.6 : 1;
+    const a = prog(t * k, .1, 1.2, ease.back); logo.style.opacity = clamp(a); logo.style.transform = `scale(${lerp(.5, 1, a)})`;
+    logo.style.filter = `drop-shadow(0 0 ${50 + 15 * Math.sin(t * 2.2)}px rgba(34,211,122,.5))`;
+    const b = prog(t * k, .6, 1, ease.expo); wm.style.opacity = b; wm.style.transform = `translateY(${(1 - b) * 40}px)`; wm.style.letterSpacing = `${lerp(.08, -.045, b)}em`;
+    const c = prog(t * k, 1.2, 1, ease.expo); tag.style.opacity = c; tag.style.transform = `translateY(${(1 - c) * 30}px)`; tag.style.filter = `blur(${(1 - c) * 8}px)`;
+    const u = prog(t * k, 1.9, .9, ease.back); url.style.opacity = clamp(u); url.style.transform = `scale(${lerp(.8, 1, u)})`;
+    by.style.opacity = prog(t * k, 2.4, 1) * .9;
+    const s = clamp((t * k - 2.4) / 1.6); sweep.style.transform = `translateX(${lerp(-100, 100, s)}%)`; sweep.style.opacity = s > 0 && s < 1 ? 1 : 0;
+  } };
+}
+S.end = endCard();
+S.poster = (() => {
+  // Thumbnail: real screens in the background, brand + tagline + URL on top.
+  const el = $(`<div class="scene"></div>`);
+  const shots = V ? [['mob-docs.png', 20, 1080, -8], ['mob-chat.png', 350, 1000, 0], ['mob-codefile.png', 680, 1080, 8]] : [['mob-docs.png', 1060, 250, -8], ['mob-chat.png', 1310, 170, 0], ['mob-codefile.png', 1560, 250, 8]];
+  for (const [img, x, y, r] of shots) { const ph = phone([img], V ? 380 : 300); ph.style.left = `${x}px`; ph.style.top = `${y}px`; ph.style.transform = `rotate(${r}deg)`; ph.style.width = `${V ? 380 : 300}px`; if (r) ph.style.filter = 'brightness(.75)'; el.append(ph); }
+  if (!V) { el.lastChild.style.zIndex = 1; el.children[1].style.zIndex = 2; }
+  else el.children[1].style.zIndex = 2;
+  const ls = V ? 200 : 150;
+  const box = $(`<div class="layer" style="${V ? 'left:0;right:0;top:170px;text-align:center' : 'left:110px;top:0;height:1080px;width:1000px;display:flex;flex-direction:column;justify-content:center'}"></div>`);
+  box.append($(`<div style="display:flex;align-items:center;gap:30px;${V ? 'justify-content:center' : ''}"><div class="logo" style="width:${ls}px"><img src="assets/logo-icon.png"></div><div class="wordmark" style="font-size:${V ? 120 : 110}px">Approx <span>AI</span></div></div>`));
+  box.append($(`<div class="headline" style="margin-top:${V ? 60 : 50}px;font-size:${V ? 88 : 92}px">The Future of Work,<br><span class="grad">In-House.</span></div>`));
+  box.append($(`<div class="sub" style="margin-top:28px;${V ? 'font-size:34px' : 'font-size:30px'}">Chat · Code · Docs · Research · Work · Education</div>`));
+  box.append($(`<div style="margin-top:44px"><div class="urlpill"><svg viewBox="0 0 24 24" fill="none" stroke="#03140c" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>approx-ai.vercel.app</div></div>`));
+  el.append(box);
+  return { el, run() {} };
+})();
+
+for (const s of plan) { s.obj = S[s.id]; scenesEl.append(s.obj.el); }
+
+// ---------------------------------------------------------------- background canvas
+const cv = document.getElementById('bg'); cv.width = W; cv.height = H; const cx = cv.getContext('2d');
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const parts = Array.from({ length: 140 }, () => ({ x: rnd() * W, y: rnd() * H, z: .3 + rnd() * .7, s: rnd() * Math.PI * 2 }));
+function drawBg(t) {
+  const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#030609'); g.addColorStop(1, '#04100b'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  const glow = (x, y, r, a, col) => { const rg = cx.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, `rgba(${col},${a})`); rg.addColorStop(1, `rgba(${col},0)`); cx.fillStyle = rg; cx.fillRect(0, 0, W, H); };
+  glow(W * (.25 + .08 * Math.sin(t * .23)), H * (.3 + .06 * Math.cos(t * .19)), Math.max(W, H) * .55, .16, '34,211,122');
+  glow(W * (.8 + .06 * Math.cos(t * .17)), H * (.75 + .05 * Math.sin(t * .21)), Math.max(W, H) * .5, .12, '16,217,160');
+  glow(W * .55, H * .1, Math.max(W, H) * .35, .06, '120,160,255');
+  // perspective grid floor
+  cx.save(); cx.strokeStyle = 'rgba(34,211,122,0.10)'; cx.lineWidth = 1;
+  const hy = H * (V ? .70 : .64), vpX = W / 2;
+  for (let i = -24; i <= 24; i++) { cx.beginPath(); cx.moveTo(vpX + i * 8, hy); cx.lineTo(vpX + i * W / 9, H + 40); cx.stroke(); }
+  const off = (t * .35) % 1;
+  for (let j = 0; j < 14; j++) { const z = (j + off) / 14; const y = hy + Math.pow(z, 2.2) * (H - hy + 60); cx.globalAlpha = z; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
+  cx.restore();
+  const fade = cx.createLinearGradient(0, hy - 2, 0, hy + 120); fade.addColorStop(0, 'rgba(3,6,9,1)'); fade.addColorStop(1, 'rgba(3,6,9,0)'); cx.fillStyle = fade; cx.fillRect(0, hy - 2, W, 122);
+  // particles
+  for (const p of parts) { const y = (p.y - t * 18 * p.z + H * 10) % H; const x = p.x + Math.sin(t * .5 + p.s) * 20 * p.z;
+    const a = .15 + .55 * p.z * (.5 + .5 * Math.sin(t * 1.7 + p.s)); cx.fillStyle = `rgba(150,255,200,${a})`; cx.beginPath(); cx.arc(x, y, 1.1 + 1.6 * p.z, 0, 7); cx.fill(); }
+}
+
+// ---------------------------------------------------------------- render
+const flash = document.getElementById('flash');
+window.__render = (T) => {
+  drawBg(T);
+  let fl = 0;
+  for (let i = 0; i < plan.length; i++) {
+    const s = plan[i]; const t = T - s.start; const end = s.start + s.dur;
+    const isLast = i === plan.length - 1;
+    const inP = CUT === 'poster' ? 1 : i === 0 ? clamp(T / .5) : clamp((T - s.start + XF / 2) / XF);
+    const outP = isLast ? 1 : 1 - clamp((T - end + XF / 2) / XF);
+    const op = Math.min(inP, outP);
+    if (op <= 0) { s.obj.el.style.opacity = 0; s.obj.el.style.display = 'none'; continue; }
+    s.obj.el.style.display = 'block';
+    s.obj.run(Math.max(0, t), s.dur);
+    const o = 1 - outP; // leaving: zoom + blur forward
+    s.obj.el.style.opacity = op;
+    if (o > 0) s.obj.el.style.filter = `blur(${o * 16}px)`; else if (inP < 1) s.obj.el.style.filter = `blur(${(1 - inP) * 16}px)`; else s.obj.el.style.filter = 'none';
+    if (i > 0) fl = Math.max(fl, 1 - Math.abs(T - s.start) / (XF * .8));
+  }
+  flash.style.opacity = clamp(fl) * .55;
+  if (CUT !== 'poster') { const tail = clamp((DURATION - T) / .6); document.getElementById('stage').style.opacity = tail; }
+};
+window.__ready = Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => { window.__render(0); return true; });
+</script>
+</body>
+</html>
