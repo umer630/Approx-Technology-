@@ -1,0 +1,129 @@
+{
+ "end": 58.5,
+ "scenes": [
+  [
+   "future",
+   0.0
+  ],
+  [
+   "nick",
+   8.6
+  ],
+  [
+   "why",
+   19.2
+  ],
+  [
+   "offer",
+   30.6
+  ],
+  [
+   "cta",
+   42.8
+  ]
+ ],
+ "vo": {
+  "s1": {
+   "start": 1.2,
+   "dur": 5.212
+  },
+  "s2": {
+   "start": 9.2,
+   "dur": 8.311
+  },
+  "s3": {
+   "start": 19.8,
+   "dur": 8.968
+  },
+  "s4": {
+   "start": 31.0,
+   "dur": 3.456
+  },
+  "s5": {
+   "start": 43.4,
+   "dur": 8.567
+  },
+  "s6": {
+   "start": 53.2,
+   "dur": 2.712
+  }
+ },
+ "cue": {
+  "presents": 3.6,
+  "nick": 9.92,
+  "weeks": 16.51,
+  "think": 22.5,
+  "create": 23.19,
+  "learn": 24.05,
+  "work": 24.51,
+  "explore": 25.2,
+  "pakistan": 33.2,
+  "intl": 37.2,
+  "register": 43.4,
+  "try": 44.64,
+  "feedback": 49.77,
+  "tagline": 53.2
+ },
+ "subs": [
+  {
+   "start": 1.15,
+   "end": 4.590000000000001,
+   "en": "The future of artificial intelligence is getting closer.",
+   "ur": "مصنوعی ذہانت کا مستقبل قریب آ رہا ہے۔"
+  },
+  {
+   "start": 4.61,
+   "end": 6.66,
+   "en": "Something powerful is coming!",
+   "ur": "کچھ بہت طاقتور آنے والا ہے!"
+  },
+  {
+   "start": 9.15,
+   "end": 14.01,
+   "en": "Introducing Nick 4.8, the next step in Approx AI's journey.",
+   "ur": "پیش ہے <bdi dir=\"ltr\">Nick 4.8</bdi> — <bdi dir=\"ltr\">Approx AI</bdi> کے سفر کا اگلا قدم۔"
+  },
+  {
+   "start": 14.03,
+   "end": 17.76,
+   "en": "A smarter AI experience is coming in just four weeks!",
+   "ur": "ایک زیادہ ذہین اے آئی تجربہ — صرف چار ہفتوں میں!"
+  },
+  {
+   "start": 19.75,
+   "end": 25.13,
+   "en": "Discover an AI experience designed to help you think, create, learn and work.",
+   "ur": "ایسا اے آئی تجربہ دریافت کریں جو سوچنے، تخلیق کرنے، سیکھنے اور کام کرنے میں آپ کی مدد کرے۔"
+  },
+  {
+   "start": 25.15,
+   "end": 29.02,
+   "en": "Explore the capabilities that make Approx AI different.",
+   "ur": "وہ صلاحیتیں دیکھیں جو <bdi dir=\"ltr\">Approx AI</bdi> کو منفرد بناتی ہیں۔"
+  },
+  {
+   "start": 30.95,
+   "end": 34.71,
+   "en": "To celebrate the upcoming launch, we're offering something special!",
+   "ur": "آنے والے لانچ کی خوشی میں ہم پیش کر رہے ہیں کچھ خاص!"
+  },
+  {
+   "start": 43.35,
+   "end": 46.769999999999996,
+   "en": "Register today. Start exploring Approx AI,",
+   "ur": "آج ہی رجسٹر کریں۔ <bdi dir=\"ltr\">Approx AI</bdi> کو آزمانا شروع کریں،"
+  },
+  {
+   "start": 46.79,
+   "end": 52.22,
+   "en": "experience the future of intelligent work, and share your valuable feedback with us.",
+   "ur": "ذہین کام کے مستقبل کا تجربہ کریں، اور اپنی قیمتی رائے ہمارے ساتھ شیئر کریں۔"
+  },
+  {
+   "start": 53.15,
+   "end": 56.16,
+   "en": "Approx AI. The future of work, in-house.",
+   "ur": "<bdi dir=\"ltr\">Approx AI</bdi> — کام کا مستقبل، اِن ہاؤس۔"
+  }
+ ]
+}

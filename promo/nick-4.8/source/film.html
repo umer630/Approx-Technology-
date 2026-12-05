@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Approx AI — Nick 4.8 launch film</title>
+<style>
+@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Sora'; src: url(fonts/sora-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Sora'; src: url(fonts/sora-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Sora'; src: url(fonts/sora-latin-800-normal.woff2) format('woff2'); font-weight: 800; }
+@font-face { font-family: 'Nastaliq'; src: url(fonts/noto-nastaliq-urdu-arabic-400-normal.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Nastaliq'; src: url(fonts/noto-nastaliq-urdu-arabic-700-normal.woff2) format('woff2'); font-weight: 700; }
+:root { --g1: #22d37a; --g2: #10d9a0; --g3: #8ff15a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; }
+#stage { position: relative; overflow: hidden; background: #000; font-family: 'Inter', sans-serif; color: #fff; }
+.h #stage { width: 1920px; height: 1080px; } .v #stage { width: 1080px; height: 1920px; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+#ov { position: absolute; inset: 0; pointer-events: none; }
+.o { position: absolute; opacity: 0; will-change: transform, opacity, filter; }
+.eyebrow { font: 600 24px/1 'Inter'; letter-spacing: .42em; text-transform: uppercase; color: var(--g1); text-shadow: 0 0 24px rgba(34,211,122,.6); }
+.big { font: 800 150px/.92 'Sora'; letter-spacing: -.04em; }
+.mid { font: 700 64px/1.05 'Sora'; letter-spacing: -.03em; }
+.grad { background: linear-gradient(100deg, #fff 0%, var(--g2) 45%, var(--g1) 70%, var(--g3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.glow { filter: drop-shadow(0 0 30px rgba(34,211,122,.45)); }
+.ch { display: inline-block; will-change: transform, opacity, filter; }
+.pill { display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; border-radius: 999px; font: 600 30px/1 'Sora'; letter-spacing: .02em;
+  background: rgba(34,211,122,.12); border: 1.5px solid rgba(34,211,122,.55); color: #eafff2; box-shadow: 0 0 40px rgba(34,211,122,.25), inset 0 0 20px rgba(34,211,122,.15); backdrop-filter: blur(10px); }
+.urlpill { display: inline-flex; align-items: center; gap: 16px; padding: 22px 40px; border-radius: 999px; font: 700 40px/1 'Inter'; color: #03140c;
+  background: linear-gradient(100deg, var(--g2), var(--g1) 50%, var(--g3)); box-shadow: 0 0 70px rgba(34,211,122,.55); }
+.urlpill svg { width: 36px; height: 36px; }
+/* offer cards */
+.offer { border-radius: 34px; padding: 40px 46px 38px; background: linear-gradient(160deg, rgba(10,40,26,.88), rgba(3,14,9,.92)); border: 2px solid rgba(34,211,122,.7);
+  box-shadow: 0 0 80px rgba(34,211,122,.35), 0 40px 120px rgba(0,0,0,.6), inset 0 0 60px rgba(34,211,122,.12); backdrop-filter: blur(14px); }
+.offer .who { font: 700 34px/1 'Sora'; letter-spacing: .16em; color: #dfffee; display: flex; align-items: center; gap: 16px; }
+.offer .who i { width: 14px; height: 14px; border-radius: 50%; background: var(--g1); box-shadow: 0 0 18px var(--g1); }
+.offer .num { font: 800 148px/.9 'Sora'; letter-spacing: -.04em; margin-top: 22px; display: flex; align-items: baseline; gap: 22px; }
+.offer .num small { font: 800 66px/1 'Sora'; letter-spacing: -.02em; }
+.offer .free { font: 800 60px/1 'Sora'; letter-spacing: .06em; color: #03140c; background: linear-gradient(100deg, var(--g2), var(--g1) 50%, var(--g3)); padding: 10px 22px 12px; border-radius: 14px; display: inline-block; margin-top: 18px; }
+.offer .urdu { font: 400 34px/2 'Nastaliq'; color: rgba(225,255,238,.85); margin-top: 14px; direction: rtl; }
+/* CTA list */
+.cta { display: flex; align-items: center; gap: 26px; font: 800 76px/1 'Sora'; letter-spacing: -.02em; }
+.cta b { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(140deg, var(--g2), var(--g1)); box-shadow: 0 0 30px rgba(34,211,122,.6); flex: none; }
+.cta b svg { width: 36px; height: 36px; }
+/* feature label (scene 3) */
+.feat { font: 700 46px/1 'Sora'; letter-spacing: -.01em; display: flex; align-items: center; gap: 18px; }
+.feat span { font: 600 22px/1 'Inter'; letter-spacing: .3em; color: var(--g1); text-transform: uppercase; }
+/* subtitles */
+#sub { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; direction: rtl; font: 400 40px/1.9 'Nastaliq'; color: #fff;
+  padding: 4px 34px 14px; border-radius: 18px; background: rgba(0,0,0,.58); box-shadow: 0 10px 40px rgba(0,0,0,.4); opacity: 0; white-space: normal; width: max-content; }
+.h #sub { bottom: 34px; max-width: 1640px; }
+.v #sub { bottom: 90px; max-width: 1000px; font-size: 42px; }
+.v .offer { padding: 30px 40px 26px; } .v .offer .num { font-size: 120px; margin-top: 14px; } .v .offer .free { font-size: 50px; margin-top: 12px; } .v .offer .urdu { font-size: 30px; margin-top: 6px; }
+#sub bdi { font-family: 'Sora', sans-serif; font-weight: 700; font-size: .78em; white-space: nowrap; }
+.flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(180,255,215,.9), rgba(34,211,122,.25) 45%, transparent 75%); opacity: 0; mix-blend-mode: screen; }
+.vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.6) 100%); }
+.bars { position: absolute; left: 0; right: 0; height: 0; background: #000; }
+.scrim { position: absolute; inset: 0; opacity: 0; }
+.h .scrim { background: linear-gradient(90deg, rgba(0,4,2,.78) 0%, rgba(0,4,2,.55) 30%, transparent 58%); }
+.v .scrim { background: linear-gradient(180deg, rgba(0,4,2,.8) 0%, rgba(0,4,2,.5) 22%, transparent 40%); }
+.dim { position: absolute; inset: 0; background: rgba(1,5,3,1); opacity: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <div class="scrim" id="scrim"></div>
+  <div class="dim" id="dim"></div>
+  <div id="ov"></div>
+  <div class="vig"></div>
+  <div class="flash" id="flash"></div>
+  <div id="sub"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const Q = new URLSearchParams(location.search);
+const FMT = Q.get('fmt') || 'h'; const V = FMT === 'v';
+document.documentElement.className = FMT;
+const W = V ? 1080 : 1920, H = V ? 1920 : 1080;
+const TL = await (await fetch('timeline.json')).json();
+const MAP = await (await fetch('map.json')).json();
+const C = TL.cue;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = { out: (p) => 1 - Math.pow(1 - p, 3), inOut: (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, expo: (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p),
+  back: (p) => { const c = 1.5; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); } };
+const pr = (t, a, d, e = E.out) => e(clamp((t - a) / d));
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const sceneStart = Object.fromEntries(TL.scenes.map(([n, s]) => [n, s]));
+const S_NICK = sceneStart.nick, S_WHY = sceneStart.why, S_OFFER = sceneStart.offer, S_CTA = sceneStart.cta, END = TL.end;
+
+// ------------------------------------------------------------------ renderer
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x010403);
+scene.fog = new THREE.FogExp2(0x010604, 0.026);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.4;
+const camera = new THREE.PerspectiveCamera(V ? 54 : 38, W / H, 0.1, 400);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.5, 0.42, 0.92);
+composer.addPass(bloom); composer.addPass(new OutputPass());
+
+const loader = new THREE.TextureLoader();
+const tex = (u) => new Promise((r) => loader.load(u, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; r(t); }));
+const GREEN = new THREE.Color(0x22d37a), MINT = new THREE.Color(0x10d9a0);
+const glowMat = (c, i = 3, extra = {}) => new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(i), toneMapped: false, ...extra });
+function radialTex(stops) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  stops.forEach(([o, col]) => r.addColorStop(o, col)); g.fillStyle = r; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const dotTex = radialTex([[0, 'rgba(255,255,255,1)'], [.35, 'rgba(255,255,255,.9)'], [.6, 'rgba(255,255,255,.25)'], [1, 'rgba(255,255,255,0)']]);
+const haloTex = radialTex([[0, 'rgba(60,255,150,.9)'], [.4, 'rgba(34,211,122,.35)'], [1, 'rgba(34,211,122,0)']]);
+
+// ------------------------------------------------------------------ lights
+scene.add(new THREE.AmbientLight(0x6a8f7c, 0.35));
+const key = new THREE.SpotLight(0xffffff, 75, 40, Math.PI / 6, 0.6, 1.6); key.position.set(3, 11, 9); key.target.position.set(0, 1.6, 0); scene.add(key, key.target);
+const rimL = new THREE.PointLight(0x22d37a, 60, 18, 1.8); rimL.position.set(-4, 3.5, -3); scene.add(rimL);
+const rimR = new THREE.PointLight(0x10d9a0, 60, 18, 1.8); rimR.position.set(4, 3, -3); scene.add(rimR);
+const fill = new THREE.PointLight(0xcfffe6, 18, 20, 1.6); fill.position.set(0, 2.5, 7); scene.add(fill);
+
+// ------------------------------------------------------------------ laboratory
+const lab = new THREE.Group(); scene.add(lab);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), new THREE.MeshStandardMaterial({ color: 0x030806, metalness: .85, roughness: .32 }));
+floor.rotation.x = -Math.PI / 2; lab.add(floor);
+const gridMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, uniforms: { uT: { value: 0 } },
+  vertexShader: 'varying vec3 vP; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }',
+  fragmentShader: `varying vec3 vP; uniform float uT;
+    float line(float x,float w){ float f=abs(fract(x-.5)-.5)/fwidth(x); return 1.-min(f/w,1.); }
+    void main(){ vec2 p=vP.xz; float g=max(line(p.x*.5,1.2),line(p.y*.5,1.2));
+      float d=length(p); float fade=exp(-d*.045); float ring=smoothstep(.06,0.,abs(fract(d*.12-uT*.25)-.5)-.44);
+      vec3 c=vec3(.13,.83,.48); gl_FragColor=vec4(c*(g*.55+ring*.6)*fade*1.6, (g*.5+ring*.4)*fade); }` });
+const grid = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), gridMat); grid.rotation.x = -Math.PI / 2; grid.position.y = .005; lab.add(grid);
+// platform
+const plat = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.4, .3, 96), new THREE.MeshStandardMaterial({ color: 0x0b1410, metalness: .9, roughness: .25 }));
+plat.position.y = .15; lab.add(plat);
+const platTop = new THREE.Mesh(new THREE.CircleGeometry(3.05, 96), new THREE.MeshStandardMaterial({ color: 0x0d1d16, metalness: .7, roughness: .18 }));
+platTop.rotation.x = -Math.PI / 2; platTop.position.y = .305; lab.add(platTop);
+const rim = new THREE.Mesh(new THREE.TorusGeometry(3.22, .035, 12, 160), glowMat(GREEN, 4)); rim.rotation.x = Math.PI / 2; rim.position.y = .31; lab.add(rim);
+const rings = [1.2, 1.9, 2.6].map((r, i) => { const m = new THREE.Mesh(new THREE.RingGeometry(r, r + .02, 128, 1, 0, Math.PI * (1.2 + i * .25)), glowMat(MINT, 2.2, { transparent: true, opacity: .8, side: THREE.DoubleSide }));
+  m.rotation.x = -Math.PI / 2; m.position.y = .31; lab.add(m); return m; });
+// pillars
+const pillars = [];
+for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2 + .1; const hgt = 7 + (i % 3) * 2.2; if (Math.cos(a) > -0.2) continue;  // only behind the stage, never in the camera path
+  const p = new THREE.Mesh(new THREE.BoxGeometry(.16, hgt, .16), glowMat(i % 2 ? MINT : GREEN, 1.6)); p.position.set(Math.sin(a) * 15, hgt / 2, Math.cos(a) * 15 - 4); lab.add(p); pillars.push(p);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(.9, .5, .9), new THREE.MeshStandardMaterial({ color: 0x0b1410, metalness: .9, roughness: .3 })); base.position.set(p.position.x, .25, p.position.z); lab.add(base); }
+// back arch + logo wall
+const logoWall = new THREE.Group(); logoWall.position.set(0, 4.7, -9); lab.add(logoWall);
+const arch = new THREE.Mesh(new THREE.TorusGeometry(6.4, .07, 16, 200), glowMat(GREEN, 3.2)); logoWall.add(arch);
+const arch2 = new THREE.Mesh(new THREE.TorusGeometry(5.6, .025, 8, 200, Math.PI * 1.4), glowMat(MINT, 2.5)); logoWall.add(arch2);
+const halo = new THREE.Mesh(new THREE.PlaneGeometry(13, 13), new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .3, toneMapped: false }));
+halo.position.z = -.3; logoWall.add(halo);
+const logoMat = new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, opacity: 0 });
+const logoPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 4.4), logoMat); logoWall.add(logoPlane);   // official logo, square, undistorted
+// HUD panels (decorative, abstract)
+function hudTex(seed) { const c = document.createElement('canvas'); c.width = 512; c.height = 320; const g = c.getContext('2d'); let s = seed; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  g.strokeStyle = 'rgba(80,255,170,.9)'; g.lineWidth = 3; g.strokeRect(6, 6, 500, 308); g.lineWidth = 2;
+  g.globalAlpha = .9; g.beginPath(); for (let x = 0; x <= 480; x += 8) { const y = 200 - 60 * Math.sin(x / 40 + seed) * r() - 30 * r(); x ? g.lineTo(16 + x, y) : g.moveTo(16, y); } g.stroke();
+  g.globalAlpha = .7; for (let i = 0; i < 14; i++) { const hh = 20 + r() * 70; g.fillStyle = 'rgba(34,211,122,.7)'; g.fillRect(24 + i * 34, 300 - hh, 20, hh); }
+  g.globalAlpha = .9; g.beginPath(); g.arc(420, 80, 46, 0, Math.PI * 2 * (.4 + r() * .5)); g.lineWidth = 8; g.stroke(); g.lineWidth = 2; g.beginPath(); g.arc(420, 80, 60, 0, 7); g.stroke();
+  for (let i = 0; i < 5; i++) { g.fillStyle = 'rgba(200,255,225,.75)'; g.fillRect(24, 30 + i * 18, 80 + r() * 180, 6); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const huds = [[-7.5, 3.6, -2.5, .7], [7.5, 3.4, -2.5, -.7], [-9.5, 6.2, -5.5, .55], [9.5, 6.4, -5.5, -.55]].map(([x, y, z, ry], i) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.1), new THREE.MeshBasicMaterial({ map: hudTex(i * 7 + 3), transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, color: new THREE.Color(1.6, 1.6, 1.6) }));
+  m.position.set(x, y, z); m.rotation.y = ry; lab.add(m); return m; });
+// dust
+const dustN = 1400, dustPos = new Float32Array(dustN * 3); let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < dustN; i++) { dustPos[i * 3] = (rnd() - .5) * 46; dustPos[i * 3 + 1] = rnd() * 16; dustPos[i * 3 + 2] = (rnd() - .5) * 46; }
+const dustG = new THREE.BufferGeometry(); dustG.setAttribute('position', new THREE.BufferAttribute(dustPos.slice(), 3));
+const dust = new THREE.Points(dustG, new THREE.PointsMaterial({ size: .07, map: dotTex, color: new THREE.Color(1.2, 2.4, 1.6), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+scene.add(dust);
+
+// ------------------------------------------------------------------ AI network (scene 1)
+const net = new THREE.Group(); net.position.set(0, 7, 0); scene.add(net);
+const NN = 420, nodes = [];
+for (let i = 0; i < NN; i++) { const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, r = 24 + rnd() * 14; const s = Math.sqrt(1 - u * u); nodes.push(v3(s * Math.cos(th) * r, u * r * .6, s * Math.sin(th) * r)); }
+const nodeG = new THREE.BufferGeometry().setFromPoints(nodes);
+const nodePts = new THREE.Points(nodeG, new THREE.PointsMaterial({ size: .55, map: dotTex, color: new THREE.Color(1.5, 3.2, 2.1), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+net.add(nodePts);
+const segs = []; nodes.forEach((a, i) => { const d = nodes.map((b, j) => [a.distanceToSquared(b), j]).sort((x, y) => x[0] - y[0]); for (let k = 1; k <= 3; k++) segs.push(a, nodes[d[k][1]]); });
+const netLines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs), new THREE.LineBasicMaterial({ color: new THREE.Color(.25, 1.1, .6), transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+net.add(netLines);
+// pulses travelling on the network
+const pulseN = 120; const pulseG = new THREE.BufferGeometry(); pulseG.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pulseN * 3), 3));
+const pulses = new THREE.Points(pulseG, new THREE.PointsMaterial({ size: .9, map: dotTex, color: new THREE.Color(2.5, 4, 3), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+net.add(pulses);
+
+// ------------------------------------------------------------------ mascot (original Approx AI character)
+const clip = new THREE.Plane(v3(0, -1, 0), 10);
+const white = new THREE.MeshPhysicalMaterial({ color: 0xd9e2de, roughness: .22, metalness: .05, clearcoat: 1, clearcoatRoughness: .08, clippingPlanes: [clip] });
+const dark = new THREE.MeshPhysicalMaterial({ color: 0x020806, roughness: .06, metalness: .3, clearcoat: 1, clippingPlanes: [clip] });
+const steel = new THREE.MeshStandardMaterial({ color: 0x1b2a23, roughness: .3, metalness: .9, clippingPlanes: [clip] });
+const neon = new THREE.MeshBasicMaterial({ color: GREEN.clone().multiplyScalar(3.4), toneMapped: false, clippingPlanes: [clip] });
+const eyeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(.4, 3.6, 1.8), toneMapped: false, clippingPlanes: [clip] });
+const mascot = new THREE.Group(); scene.add(mascot);
+const body = new THREE.Group(); mascot.add(body);
+const torsoPts = [[0, 0], [.3, .02], [.52, .18], [.64, .5], [.67, .8], [.62, 1.08], [.48, 1.26], [.26, 1.34], [0, 1.36]].map(([x, y]) => new THREE.Vector2(x, y));
+const torso = new THREE.Mesh(new THREE.LatheGeometry(torsoPts, 72), white); torso.position.y = .62; body.add(torso);
+const belt = new THREE.Mesh(new THREE.TorusGeometry(.655, .028, 12, 96), neon); belt.rotation.x = Math.PI / 2; belt.position.y = .62 + .62; body.add(belt);
+const markMat = new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, clippingPlanes: [clip] });
+const badge = new THREE.Mesh(new THREE.PlaneGeometry(.5, .5), markMat); badge.position.set(0, .62 + .9, .645); badge.rotation.x = -.12; body.add(badge);  // official Approx mark (light-background version)
+const badgeRing = new THREE.Mesh(new THREE.RingGeometry(.33, .345, 64), neon); badgeRing.position.copy(badge.position).add(v3(0, 0, -.002)); badgeRing.rotation.x = -.12; body.add(badgeRing);
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(.17, .22, .22, 32), steel); neck.position.y = 2.06; body.add(neck);
+const neckRing = new THREE.Mesh(new THREE.TorusGeometry(.2, .02, 8, 48), neon); neckRing.rotation.x = Math.PI / 2; neckRing.position.y = 2.1; body.add(neckRing);
+const head = new THREE.Group(); head.position.y = 2.62; body.add(head);
+const skull = new THREE.Mesh(new THREE.SphereGeometry(.6, 64, 48), white); skull.scale.set(1.18, 1, 1.02); head.add(skull);
+const visor = new THREE.Mesh(new THREE.SphereGeometry(.612, 64, 48, Math.PI / 2 - 1.02, 2.04, 1.02, 1.12), dark); visor.scale.set(1.18, 1, 1.02); head.add(visor);
+const eyes = [-1, 1].map((sx) => { const e = new THREE.Mesh(new THREE.CapsuleGeometry(.062, .13, 8, 16), eyeMat); e.position.set(sx * .2, .04, .6); e.rotation.x = -.05; head.add(e); return e; });
+const smile = new THREE.Mesh(new THREE.TorusGeometry(.085, .014, 8, 32, Math.PI * .8), eyeMat); smile.position.set(0, -.17, .6); smile.rotation.z = Math.PI + Math.PI * .1; head.add(smile);
+[-1, 1].forEach((sx) => { const ear = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .14, 40), steel); ear.rotation.z = Math.PI / 2; ear.position.x = sx * .71; head.add(ear);
+  const er = new THREE.Mesh(new THREE.TorusGeometry(.2, .022, 8, 48), neon); er.rotation.y = Math.PI / 2; er.position.x = sx * .79; head.add(er); });
+const ant = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .32, 12), steel); ant.position.set(0, .72, 0); head.add(ant);
+const antTip = new THREE.Mesh(new THREE.SphereGeometry(.06, 24, 16), neon); antTip.position.set(0, .9, 0); head.add(antTip);
+const hands = [-1, 1].map((sx) => { const g = new THREE.Group(); const hnd = new THREE.Mesh(new THREE.SphereGeometry(.17, 32, 24), white); hnd.scale.set(1, 1.15, .9); g.add(hnd);
+  const cuff = new THREE.Mesh(new THREE.TorusGeometry(.13, .022, 8, 40), neon); cuff.rotation.x = Math.PI / 2; cuff.position.y = .15; g.add(cuff);
+  const arm = new THREE.Mesh(new THREE.CapsuleGeometry(.1, .32, 8, 16), white); arm.position.y = .42; g.add(arm);
+  g.position.set(sx * .92, 1.32, .05); g.rotation.z = sx * .18; body.add(g); return g; });
+// hover base
+const hover = new THREE.Group(); mascot.add(hover);
+const hRing = new THREE.Mesh(new THREE.TorusGeometry(.42, .03, 10, 64), glowMat(GREEN, 4)); hRing.rotation.x = Math.PI / 2; hRing.position.y = .5; hover.add(hRing);
+const hRing2 = new THREE.Mesh(new THREE.TorusGeometry(.62, .015, 8, 64), glowMat(MINT, 3)); hRing2.rotation.x = Math.PI / 2; hRing2.position.y = .4; hover.add(hRing2);
+const hGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: .55 }));
+hGlow.rotation.x = -Math.PI / 2; hGlow.position.y = .32; hover.add(hGlow);
+// materialise FX
+const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 7, 48, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(.3, 2.2, 1.2), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+beam.position.y = 3.6; scene.add(beam);
+const scan = new THREE.Mesh(new THREE.TorusGeometry(1.05, .03, 10, 96), glowMat(new THREE.Color(.6, 1, .8), 5, { transparent: true, opacity: 0 })); scan.rotation.x = Math.PI / 2; scene.add(scan);
+
+// ------------------------------------------------------------------ feature carousel (scene 3): real Approx AI screens
+const FEATS = [['chat', 'Approx AI Chat'], [V ? 'codefile' : 'codeedit', 'Approx Code'], ['doc', 'Approx Doc'], ['education', 'Education'], ['work', 'Approx Work'], ['research', 'Research'], ['artifacts', 'Artifacts']];
+const carousel = new THREE.Group(); scene.add(carousel);
+const CR = V ? 2.35 : 2.6, PW = V ? 1.55 : 3.5, PH = V ? 1.55 * 2796 / 1290 : 3.5 * 9 / 16;
+const panels = FEATS.map(([f], i) => { const a = i / FEATS.length * Math.PI * 2; const g = new THREE.Group(); g.position.set(Math.sin(a) * CR, 0, Math.cos(a) * CR); g.rotation.y = a;
+  const frame = new THREE.Mesh(new THREE.PlaneGeometry(PW + .08, PH + .08), glowMat(GREEN, 2.2, { transparent: true, opacity: .9 })); frame.position.z = -.01; g.add(frame);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ color: new THREE.Color(.8, .8, .8), transparent: true, side: THREE.FrontSide })); g.add(scr);
+  carousel.add(g); return { g, scr, frame, f }; });
+
+// ------------------------------------------------------------------ world map wall (scene 4)
+const mapG = new THREE.Group(); mapG.position.set(0, 4.9, -8.7); scene.add(mapG);
+const MS = .052, LAT0 = 11;
+const mp = (lon, lat) => v3(lon * MS, (lat - LAT0) * MS, 0);
+const landPos = [], pakPos = [];
+MAP.forEach(([lon, lat, pk]) => { const p = mp(lon, lat); (pk ? pakPos : landPos).push(p.x, p.y, 0); });
+const mkPts = (arr, size, col) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({ size, map: dotTex, color: col, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); };
+const landPts = mkPts(landPos, .075, new THREE.Color(.5, 1.0, .75)); mapG.add(landPts);
+const pakPts = mkPts(pakPos, .12, new THREE.Color(1.5, 5.5, 2.8)); mapG.add(pakPts);
+const PAK = mp(69.5, 30);
+const pin = new THREE.Group(); pin.position.copy(PAK); mapG.add(pin);
+const pinRings = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(.3, .34, 64), glowMat(GREEN, 4, { transparent: true, opacity: 0, side: THREE.DoubleSide })); pin.add(m); return m; });
+const pinBeam = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1, 12), glowMat(GREEN, 5, { transparent: true, opacity: 0 })); pinBeam.rotation.x = Math.PI / 2; pin.add(pinBeam);
+const pinGlow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); pin.add(pinGlow);
+const CITIES = [[-0.1, 51.5], [-74, 40.7], [-79.4, 43.7], [55.3, 25.2], [46.7, 24.7], [151.2, -33.9], [103.8, 1.35], [13.4, 52.5], [-46.6, -23.5], [139.7, 35.7], [3.4, 6.5]];
+const arcs = CITIES.map(([lon, lat], i) => { const b = mp(lon, lat); const mid = PAK.clone().add(b).multiplyScalar(.5); mid.z = 1.1 + PAK.distanceTo(b) * .22;
+  const curve = new THREE.QuadraticBezierCurve3(PAK.clone(), mid, b); const geo = new THREE.TubeGeometry(curve, 64, .022, 6, false);
+  const m = new THREE.Mesh(geo, glowMat(i % 2 ? MINT : GREEN, 3.2, { transparent: true, opacity: .95 })); m.geometry.setDrawRange(0, 0); mapG.add(m);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(.07, 16, 12), glowMat(new THREE.Color(.8, 1, .9), 4)); dot.position.copy(b); dot.scale.setScalar(0.001); mapG.add(dot);
+  return { m, dot, n: geo.index.count }; });
+const mapFrame = new THREE.Mesh(new THREE.PlaneGeometry(20, 8.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(.02, .09, .05), transparent: true, opacity: 0, depthWrite: false }));
+mapFrame.position.set(0, .2, -.05); mapG.add(mapFrame);
+
+// ------------------------------------------------------------------ textures
+const [logoT, markT, ...screenT] = await Promise.all([tex('assets/logo-icon.png'), tex('assets/approx-ai-mark-light.png'),
+  ...FEATS.map(([f]) => tex(`assets/t-${V ? 'mob' : 'desk'}-${f}.jpg`))]);
+logoMat.map = logoT; logoMat.needsUpdate = true; markMat.map = markT; markMat.needsUpdate = true;
+panels.forEach((p, i) => { p.scr.material.map = screenT[i]; p.scr.material.needsUpdate = true; });
+
+// ------------------------------------------------------------------ overlay (2D typography)
+const ov = document.getElementById('ov');
+const el = (html, style) => { const t = document.createElement('template'); t.innerHTML = html.trim(); const n = t.content.firstChild; n.classList.add('o'); Object.assign(n.style, style || {}); ov.append(n); return n; };
+const chars = (s, cls = '') => s.split('').map((c) => c === ' ' ? ' ' : `<span class="ch ${cls}">${c}</span>`).join('');
+const ICON = { reg: '<svg viewBox="0 0 24 24" fill="none" stroke="#03140c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>',
+  try: '<svg viewBox="0 0 24 24" fill="none" stroke="#03140c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="none" stroke="#03140c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="#03140c" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>' };
+
+const O = {};
+O.presents = el(`<div style="font:700 ${V ? 46 : 44}px/1 Sora;letter-spacing:.5em;color:#fff;text-shadow:0 0 30px rgba(34,211,122,.9),0 0 60px rgba(34,211,122,.5)">${chars('APPROX AI PRESENTS')}</div>`, { left: 0, right: 0, textAlign: 'center', top: V ? '1250px' : '860px', paddingLeft: '.5em' });
+O.nickTitle = el(`<div><div class="eyebrow" style="font-size:30px">Introducing</div><div class="big" style="margin-top:22px;font-size:${V ? 170 : 176}px;text-shadow:0 0 50px rgba(34,211,122,.55)">${chars('NICK')} <span style="color:#22d37a">${chars('4.8')}</span></div></div>`, V ? { left: '0', right: '0', textAlign: 'center', top: '170px' } : { left: '120px', top: '330px' });
+O.weeks = el(`<div><div class="pill" style="font:800 ${V ? 54 : 52}px/1 Sora;padding:22px 40px;letter-spacing:.01em">COMING IN <span style="color:#22d37a;margin:0 .2em">4</span> WEEKS</div></div>`, V ? { left: 0, right: 0, textAlign: 'center', top: '560px' } : { left: '120px', top: '660px' });
+O.whyTitle = el(`<div><div class="eyebrow" style="font-size:30px">Why Approx AI?</div></div>`, V ? { left: 0, right: 0, textAlign: 'center', top: '120px' } : { left: '120px', top: '110px' });
+O.verbs = ['THINK', 'CREATE', 'LEARN', 'WORK'].map((w, i) => el(`<div class="big grad glow" style="font-size:${V ? 140 : 132}px">${w}.</div>`, V ? { left: 0, right: 0, textAlign: 'center', top: '190px' } : { left: '120px', top: '160px' }));
+O.feat = el(`<div class="feat"><span>Feature</span><b id="featName"></b></div>`, V ? { left: 0, right: 0, justifyContent: 'center', display: 'flex', top: '350px' } : { left: '120px', top: '810px' });
+O.offerHead = el(`<div class="eyebrow" style="font-size:${V ? 30 : 28}px">Exclusive free access offer</div>`, V ? { left: 0, right: 0, textAlign: 'center', top: '110px' } : { left: 0, right: 0, textAlign: 'center', top: '70px' });
+const offerHTML = (who, n, unit, ur) => `<div class="offer"><div class="who"><i></i>${who}</div><div class="num"><span class="grad">${n}</span><small>${unit}</small></div><div class="free">FREE</div><div class="urdu">${ur}</div></div>`;
+O.pk = el(offerHTML('PAKISTAN USERS', '2', 'MONTHS', 'پاکستانی صارفین کے لیے ۲ ماہ مفت'), V ? { left: '90px', right: '90px', top: '930px' } : { left: '110px', top: '540px', width: '700px' });
+O.intl = el(offerHTML('INTERNATIONAL USERS', '1', 'MONTH', 'بین الاقوامی صارفین کے لیے ۱ ماہ مفت'), V ? { left: '90px', right: '90px', top: '1330px' } : { right: '110px', top: '540px', width: '700px' });
+O.cta = [['reg', 'REGISTER NOW'], ['try', 'TRY APPROX AI'], ['fb', 'SHARE YOUR FEEDBACK']].map(([ic, txt], i) =>
+  el(`<div class="cta" style="font-size:${V ? 70 : 74}px"><b>${ICON[ic]}</b><span class="${i === 0 ? 'grad' : ''}">${txt}</span></div>`, V ? { left: '90px', top: `${150 + i * 112}px` } : { left: '120px', top: `${250 + i * 118}px` }));
+O.url = el(`<div><div class="urlpill">${ICON.globe}https://approx-ai.vercel.app</div></div>`, V ? { left: 0, right: 0, textAlign: 'center', top: '1430px' } : { left: '120px', top: '680px' });
+O.endLogo = el(`<img src="assets/logo-icon.png" style="width:${V ? 300 : 230}px;height:${V ? 300 : 230}px;border-radius:22%;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 90px rgba(34,211,122,.45)">`, { left: `${(W - (V ? 300 : 230)) / 2}px`, top: V ? '470px' : '150px' });
+O.endWord = el(`<div style="font:800 ${V ? 130 : 118}px/1 Sora;letter-spacing:-.045em">Approx <span style="color:#22d37a">AI</span></div>`, { left: 0, right: 0, textAlign: 'center', top: V ? '840px' : '420px' });
+O.endTag = el(`<div class="mid" style="font-size:${V ? 54 : 52}px;letter-spacing:.02em">THE FUTURE OF WORK, <span class="grad">IN-HOUSE.</span></div>`, { left: 0, right: 0, textAlign: 'center', top: V ? '1010px' : '575px' });
+O.endUrl = el(`<div><div class="urlpill">${ICON.globe}https://approx-ai.vercel.app</div></div>`, { left: 0, right: 0, textAlign: 'center', top: V ? '1160px' : '700px' });
+O.endNick = el(`<div><div class="pill">NICK 4.8 · COMING IN 4 WEEKS</div></div>`, { left: 0, right: 0, textAlign: 'center', top: V ? '1310px' : '835px' });
+// (an element with left:0;right:0 and inline-flex content is centred by its text-align)
+for (const k of ['url', 'endUrl', 'endNick', 'weeks']) { O[k].style.textAlign = O[k].style.textAlign || ''; }
+
+function show(n, p, { dy = 30, blur = 10, scale = 1 } = {}) { n.style.opacity = p; n.style.transform = `translateY(${(1 - p) * dy}px) scale(${lerp(scale, 1, p)})`; n.style.filter = p < 1 ? `blur(${(1 - p) * blur}px)` : 'none'; }
+function charsIn(n, t, t0, gap = .05, dur = .7) { n.style.opacity = 1; n.style.filter = 'none'; n.style.transform = 'none';
+  [...n.querySelectorAll('.ch')].forEach((c, i) => { const q = pr(t, t0 + i * gap, dur, E.expo); c.style.opacity = q; c.style.transform = `translateY(${(1 - q) * 50}px) scale(${lerp(1.4, 1, q)})`; c.style.filter = `blur(${(1 - q) * 12}px)`; }); }
+const win = (t, a, b, f = .35) => Math.min(clamp((t - a) / f), clamp((b - t) / f));   // visibility window with fades
+
+// ------------------------------------------------------------------ camera direction
+function camFor(T) {
+  if (T < S_NICK) { // scene 1: fly through the AI network into the lab
+    const p = E.inOut(clamp(T / S_NICK)); const z = lerp(84, 12.5, p), y = lerp(16, 3.4, p);
+    return { pos: v3(Math.sin(T * .35) * lerp(8, 0, p), y, z), look: v3(0, lerp(6, 4.4, p), lerp(0, -9, p)), roll: lerp(.12, 0, p) };
+  }
+  if (T < S_WHY) { const t = T - S_NICK, p = E.inOut(clamp(t / (S_WHY - S_NICK)));
+    return V ? { pos: v3(Math.sin(t * .2) * .8, lerp(2.2, 2.5, p), lerp(10.5, 8.6, p)), look: v3(0, 2.9, 0) }
+             : { pos: v3(lerp(-3.4, -2.2, p), lerp(2.0, 2.4, p), lerp(9.8, 7.4, p)), look: v3(-2.05, 1.85, 0) };
+  }
+  if (T < S_OFFER) { const t = T - S_WHY, p = E.inOut(clamp(t / (S_OFFER - S_WHY)));
+    return V ? { pos: v3(lerp(-.6, .6, p), 4.0, lerp(13.5, 12.2, p)), look: v3(0, 4.15, 0) }
+             : { pos: v3(lerp(1.7, 2.5, p), 3.0, lerp(10.9, 10.1, p)), look: v3(2.75, 2.7, 0) };
+  }
+  if (T < S_CTA) { const t = T - S_OFFER; const a = pr(T, C.pakistan - .9, 1.6, E.inOut), b = pr(T, C.intl - .3, 1.8, E.inOut);
+    const wide = V ? { pos: v3(0, 3.6, 10.5), look: v3(1.2, 5.0, -8.7) } : { pos: v3(0, 3.2, 9.4), look: v3(0, 4.7, -8.7) };
+    const pk = V ? { pos: v3(3.0, 5.6, 2.2), look: v3(PAK.x, 4.9 + PAK.y, -8.7) } : { pos: v3(2.9, 5.6, 1.6), look: v3(PAK.x - 1.0, 4.9 + PAK.y - .2, -8.7) };
+    const w2 = V ? { pos: v3(0, 3.8, 10.0), look: v3(.6, 5.0, -8.7) } : { pos: v3(0, 3.3, 9.0), look: v3(0, 4.15, -8.7) };
+    const k = a * (1 - b); const pos = wide.pos.clone().lerp(pk.pos, a).lerp(w2.pos, b); const look = wide.look.clone().lerp(pk.look, a).lerp(w2.look, b);
+    pos.y += Math.sin(t * .4) * .05; return { pos, look };
+  }
+  const t = T - S_CTA, p = E.inOut(clamp(t / 9));
+  return V ? { pos: v3(lerp(1.2, 0, p), lerp(2.6, 3.2, p), lerp(11.5, 12.6, p)), look: v3(0, lerp(3.0, 3.9, p), 0) }
+           : { pos: v3(lerp(-4.4, -3.6, p), lerp(2.3, 3.0, p), lerp(10.5, 11.5, p)), look: v3(-3.75, lerp(2.2, 3.1, p), 0) };
+}
+
+// ------------------------------------------------------------------ frame
+const featName = () => document.getElementById('featName');
+const sub = document.getElementById('sub'); let subIdx = -1;
+const flash = document.getElementById('flash'), dim = document.getElementById('dim');
+const pos = dustG.attributes.position.array;
+window.__render = (T) => {
+  // --- camera
+  const cam = camFor(T); camera.position.copy(cam.pos); camera.up.set(Math.sin(cam.roll || 0), Math.cos(cam.roll || 0), 0); camera.lookAt(cam.look);
+  // --- environment animation
+  gridMat.uniforms.uT.value = T;
+  rings.forEach((r, i) => { r.rotation.z = T * (.25 + i * .12) * (i % 2 ? -1 : 1); });
+  arch2.rotation.z = T * .15; hRing.rotation.z = T; hRing2.rotation.z = -T * .6;
+  pillars.forEach((p, i) => { p.material.color.copy(i % 2 ? MINT : GREEN).multiplyScalar(.55 + .5 * (.5 + .5 * Math.sin(T * 1.4 + i))); });
+  huds.forEach((m, i) => { m.position.y += 0; m.material.opacity = .55 + .3 * Math.sin(T * 1.1 + i); });
+  for (let i = 0; i < dustN; i++) { pos[i * 3 + 1] = (dustPos[i * 3 + 1] + T * (.15 + (i % 7) * .03)) % 16; pos[i * 3] = dustPos[i * 3] + Math.sin(T * .3 + i) * .3; }
+  dustG.attributes.position.needsUpdate = true;
+  // network
+  net.rotation.y = T * .05; const netVis = 1 - pr(T, 6.0, 2.2); netLines.material.opacity = .5 * netVis; nodePts.material.opacity = netVis;
+  const pp = pulseG.attributes.position.array; for (let i = 0; i < pulseN; i++) { const s = (i * 7) % (segs.length / 2); const a = segs[s * 2], b = segs[s * 2 + 1]; const f = (T * (.6 + (i % 5) * .15) + i * .37) % 1;
+    pp[i * 3] = lerp(a.x, b.x, f); pp[i * 3 + 1] = lerp(a.y, b.y, f); pp[i * 3 + 2] = lerp(a.z, b.z, f); } pulseG.attributes.position.needsUpdate = true; pulses.material.opacity = netVis;
+  net.visible = netVis > 0.001;
+  // logo wall: lights up for "APPROX AI PRESENTS"; hidden while the map is on
+  const mapOn = pr(T, S_OFFER - .2, 1.2) * (1 - pr(T, S_CTA - .4, .8));
+  const logoOn = pr(T, C.presents - .8, 1.6, E.inOut) * (1 - mapOn);
+  logoMat.opacity = logoOn; halo.material.opacity = .3 * logoOn; arch.material.color.copy(GREEN).multiplyScalar(lerp(.35, 2.2, logoOn)); arch2.visible = logoOn > .01;
+  logoPlane.scale.setScalar(lerp(.85, 1, logoOn)); logoWall.position.y = 4.7 + Math.sin(T * .6) * .06;
+  // --- mascot
+  const appear = clamp((T - (S_NICK + .4)) / 1.9); const clipH = lerp(-.1, 3.7, E.inOut(appear));
+  mascot.visible = T > S_NICK + .3; clip.constant = clipH;
+  scan.visible = appear > 0 && appear < 1; scan.position.y = clipH; scan.material.opacity = Math.sin(Math.PI * appear); scan.scale.setScalar(1 + .25 * Math.sin(appear * 9));
+  beam.material.opacity = .06 * Math.sin(Math.PI * clamp((T - S_NICK - .2) / 2.8));
+  const bob = Math.sin(T * 1.6) * .07; mascot.position.set(0, .05 + bob, 0); hover.position.y = -bob * .6;
+  const eyesOn = pr(T, S_NICK + 2.0, .5); const blink = (Math.abs(((T + .3) % 3.7) - 1.85) < .07) ? .12 : 1;
+  eyeMat.color.setRGB(.4 * eyesOn, 3.6 * eyesOn, 1.8 * eyesOn); eyes.forEach((e) => e.scale.y = blink);
+  // pose
+  let yaw = Math.sin(T * .5) * .12, tilt = Math.sin(T * .8) * .04, bodyYaw = 0, wave = 0;
+  if (T >= S_NICK && T < S_WHY) { yaw += V ? 0 : -.18; tilt += pr(T, C.weeks - .2, .4) * (1 - pr(T, C.weeks + 1.2, .5)) * .14; }
+  if (T >= S_WHY && T < S_OFFER) { yaw = V ? .0 : .55; bodyYaw = V ? 0 : .35; tilt = -.12 + (V ? .2 : 0); }
+  if (T >= S_OFFER && T < S_CTA) { bodyYaw = 0; yaw = .15; tilt = 0; head.rotation.x = 0; }
+  if (T >= S_CTA) { bodyYaw = V ? 0 : -.25; yaw = V ? 0 : -.15; wave = pr(T, C.register - .3, .6) * (1 - pr(T, C.register + 3.2, .6)) + pr(T, END - 4.6, .6) * .9; }
+  body.rotation.y = bodyYaw; head.rotation.y = yaw; head.rotation.x = -tilt * .4; head.rotation.z = tilt * .3;
+  hands[0].position.set(-.92, 1.32 + Math.sin(T * 1.6 + 1) * .04, .05); hands[0].rotation.z = -.18;
+  hands[1].position.set(lerp(.92, .98, wave), lerp(1.32, 2.55, wave) + Math.sin(T * 1.6) * .04, lerp(.05, .2, wave));
+  hands[1].rotation.z = lerp(.18, -2.7, wave) + wave * Math.sin(T * 9) * .35;
+  // --- carousel (scene 3)
+  const why = T >= S_WHY - .6 && T < S_OFFER + .2; carousel.visible = why;
+  const cin = pr(T, S_WHY - .3, 1.3, E.expo) * (1 - pr(T, S_OFFER - .5, .6));
+  carousel.position.copy(V ? v3(0, 6.2, 0) : v3(4.0, 2.65, 0.3)); carousel.scale.setScalar(lerp(.4, 1, cin));
+  const KF = [[S_WHY, -1.6], [S_WHY + 1.2, 0], [C.think - .1, 0], [C.create - .05, 1], [C.create + .4, 2], [C.learn - .05, 3], [C.work - .05, 4], [C.explore + .5, 4], [C.explore + 1.4, 5], [C.explore + 2.4, 5], [C.explore + 3.3, 6], [S_OFFER - .4, 6.6]];
+  let idx = KF[0][1]; for (let i = 0; i < KF.length - 1; i++) { const [ta, a] = KF[i], [tb, b] = KF[i + 1]; if (T >= ta && T <= tb) idx = lerp(a, b, E.inOut((T - ta) / (tb - ta))); if (T > tb) idx = b; }
+  carousel.rotation.y = -idx / FEATS.length * Math.PI * 2 + Math.sin(T * .7) * .03;
+  panels.forEach((p, i) => { let d = Math.abs(((i - idx) % FEATS.length + FEATS.length * 1.5) % FEATS.length - FEATS.length / 2); const f = clamp(1 - d * .9);
+    p.scr.material.color.setScalar(lerp(.22, .7, f) * cin); p.frame.material.color.copy(GREEN).multiplyScalar(lerp(.6, 2.6, f)); p.frame.material.opacity = cin;
+    p.scr.material.opacity = cin; p.g.scale.setScalar(lerp(.9, 1.06, f)); });
+  // --- map (scene 4)
+  mapG.visible = mapOn > .001;
+  landPts.material.opacity = mapOn * .85; mapFrame.material.opacity = mapOn * .6;
+  const pkOn = pr(T, C.pakistan - .6, .8); pakPts.material.opacity = mapOn * lerp(.6, 1, pkOn); pakPts.material.size = lerp(.1, .16 + .02 * Math.sin(T * 5), pkOn);
+  pinRings.forEach((r, i) => { const ph = ((T - C.pakistan) * .7 + i / 3) % 1; r.material.opacity = pkOn * mapOn * (1 - ph) * (T > C.pakistan - .6 ? 1 : 0); r.scale.setScalar(.5 + ph * 4); });
+  pinBeam.material.opacity = pkOn * mapOn * .9; pinBeam.scale.set(1, lerp(.01, 3.2, pkOn), 1); pinBeam.position.z = lerp(0, 1.6, pkOn);
+  pinGlow.material.opacity = pkOn * mapOn * (.75 + .25 * Math.sin(T * 4));
+  arcs.forEach((a, i) => { const q = pr(T, C.intl - .2 + i * .14, 1.1, E.inOut); a.m.geometry.setDrawRange(0, Math.floor(a.n * q / 3) * 3); a.m.material.opacity = mapOn;
+    const dq = pr(T, C.intl + .7 + i * .14, .5, E.back); a.dot.scale.setScalar(Math.max(.001, dq)); });
+  // --- render 3D
+  composer.render();
+  // --- overlays
+  const pres = win(T, C.presents - .1, S_NICK - .25, .4);
+  if (pres > 0) { charsIn(O.presents, T, C.presents - .1, .045, .8); O.presents.style.opacity = Math.min(1, clamp((S_NICK - .25 - T) / .4)); } else O.presents.style.opacity = 0;
+  const nk = win(T, C.nick - .2, S_WHY - .2, .4);
+  if (nk > 0) { O.nickTitle.style.opacity = nk; O.nickTitle.firstChild.style.opacity = pr(T, C.nick - .6, .6); charsIn(O.nickTitle.lastChild, T, C.nick - .15, .07, .9); O.nickTitle.lastChild.style.opacity = 1; O.nickTitle.style.opacity = Math.min(1, clamp((S_WHY - .2 - T) / .4)); }
+  else O.nickTitle.style.opacity = 0;
+  show(O.weeks, Math.min(pr(T, C.weeks - .25, .7, E.back), clamp((S_WHY - .2 - T) / .4)), { dy: 20, scale: .8 });
+  show(O.whyTitle, win(T, S_WHY + .2, S_OFFER - .3), { dy: 20 });
+  const VT = [C.think, C.create, C.learn, C.work];
+  O.verbs.forEach((n, i) => { const a = VT[i] - .08, b = i < 3 ? VT[i + 1] - .08 : C.explore + .2; const p = win(T, a, b, .1); n.style.opacity = p; n.style.transform = `scale(${lerp(1.15, 1, pr(T, a, .35, E.expo))})`; n.style.filter = 'none'; });
+  const fi = ((Math.round(idx) % FEATS.length) + FEATS.length) % FEATS.length;
+  featName().textContent = FEATS[fi][1]; show(O.feat, win(T, S_WHY + 1.0, S_OFFER - .3), { dy: 16 });
+  show(O.offerHead, win(T, S_OFFER + .5, S_CTA - .3), { dy: 16 });
+  const pkCard = win(T, C.pakistan + .1, S_CTA - .3, .45), inCard = win(T, C.intl + .3, S_CTA - .3, .45);
+  show(O.pk, pkCard, { dy: 60, scale: .85, blur: 14 }); show(O.intl, inCard, { dy: 60, scale: .85, blur: 14 });
+  if (!V) { const sh = pr(T, C.intl - .2, .8, E.inOut); O.pk.style.left = `${lerp(110, 110, sh)}px`; }
+  O.cta.forEach((n, i) => { const t0 = [C.register, C.try, C.feedback][i] - .15; show(n, win(T, t0, END - 4.4, .45), { dy: 40, blur: 12, scale: .9 }); });
+  show(O.url, win(T, C.register + .8, END - 4.4, .45), { dy: 30, scale: .9 });
+  // readability scrim behind text blocks
+  const scrimOn = Math.max(win(T, S_NICK + 1.0, S_WHY, .6), win(T, S_WHY, S_OFFER, .5) * (V ? 1 : .5), V ? win(T, S_OFFER, S_CTA, .5) : 0, win(T, S_CTA, END - 4.4, .6));
+  document.getElementById('scrim').style.opacity = scrimOn;
+  // finale
+  const fin = pr(T, END - 4.6, .9, E.inOut); dim.style.opacity = Math.max(fin * .9, scrimOn * 0);
+  show(O.endLogo, pr(T, END - 4.3, 1.0, E.back), { dy: 0, scale: .6, blur: 0 });
+  show(O.endWord, pr(T, END - 3.9, .9, E.expo), { dy: 30 }); show(O.endTag, pr(T, END - 3.6, .9, E.expo), { dy: 30 });
+  show(O.endUrl, pr(T, END - 3.2, .8, E.back), { dy: 20, scale: .85, blur: 0 }); show(O.endNick, pr(T, END - 2.8, .8), { dy: 20 });
+  // cut flashes
+  let fl = 0; for (const [, s] of TL.scenes.slice(1)) fl = Math.max(fl, 1 - Math.abs(T - s) / .28); fl = Math.max(fl, 1 - Math.abs(T - (S_NICK + 1.4)) / .5);
+  flash.style.opacity = clamp(fl) * .7;
+  // fade in from black / out at the very end
+  document.getElementById('stage').style.opacity = Math.min(clamp(T / .6), clamp((END - T) / .5) + 0.0);
+  // --- Urdu subtitles
+  const i = TL.subs.findIndex((c) => T >= c.start && T < c.end);
+  if (i !== subIdx) { subIdx = i; if (i >= 0) sub.innerHTML = TL.subs[i].ur; }
+  if (i >= 0) { const c = TL.subs[i]; sub.style.opacity = Math.min(clamp((T - c.start) / .12), clamp((c.end - T) / .12)); } else sub.style.opacity = 0;
+};
+if (Q.get('nosub')) sub.style.display = 'none';
+window.__duration = END;
+await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+window.__render(0);
+window.__ready = true;
+</script>
+</body>
+</html>
